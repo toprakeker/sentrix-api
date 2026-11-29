@@ -91,9 +91,12 @@ final class Reports {
         return new Outcome(Result.FILED, caseId, score, 0);
     }
 
+    // region:plain
+    /** Alert texts are plain text: render the MiniMessage text from messages.yml, then drop the formatting. */
     private String plain(String key, Map<String, String> placeholders) {
         return PlainTextComponentSerializer.plainText().serialize(messages.render(key, placeholders));
     }
+    // endregion:plain
 
     private static String format(double value) {
         return String.format(Locale.ROOT, "%.1f", value);

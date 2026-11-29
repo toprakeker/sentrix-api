@@ -42,6 +42,7 @@ class HelloCommandTest {
         return PlainTextComponentSerializer.plainText().serialize(player.nextComponentMessage());
     }
 
+    // region:command-test
     @Test
     void helloCountsGreetingsInThePlayerDataStore() {
         PlayerMock alex = server.addPlayer("Alex");
@@ -65,6 +66,7 @@ class HelloCommandTest {
         assertEquals("Thanks, staff were told about Steve. (case #1)", next(alex));
         assertEquals("Reason: flying around", alerts.raised.get(0).details().get(0));
     }
+    // endregion:command-test
 
     @Test
     void missingArgumentsShowUsage() {

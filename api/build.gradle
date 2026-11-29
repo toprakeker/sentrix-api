@@ -19,7 +19,7 @@ javadoc {
     options.windowTitle = "Sentrix API ${project.version}"
     options.docTitle = "Sentrix module API ${project.version}"
     options.links('https://docs.oracle.com/en/java/javase/17/docs/api/',
-            'https://jd.papermc.io/paper/1.20/',
+            'https://jd.papermc.io/paper/1.20.6/',
             'https://jd.advntr.dev/api/4.14.0/')
 }
 

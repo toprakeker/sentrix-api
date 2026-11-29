@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#12222F"/><stop offset="1" stop-color="#0B1620"/></linearGradient>
+  <linearGradient id="shieldFill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3CCFB8"/><stop offset="1" stop-color="#27A592"/></linearGradient>
+  <linearGradient id="eyeFill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7CE6D5"/><stop offset="1" stop-color="#3CCFB8"/></linearGradient>
+</defs><g transform="translate(25.6 22) scale(0.9)">
+  <path d="M256.0 70.0 L408.0 122.0 L408.0 250.0 C408.0 350.0 344.0 418.0 256.0 450.0 C168.0 418.0 104.0 350.0 104.0 250.0 L104.0 122.0 Z" fill="url(#shieldFill)"/>
+  <path d="M256.0 108.0 L372.0 148.0 L372.0 250.0 C372.0 330.0 322.0 386.0 256.0 412.0 C190.0 386.0 140.0 330.0 140.0 250.0 L140.0 148.0 Z" fill="#0B1620"/>
+  <path d="M178.0 258.0 Q256.0 176.0 334.0 258.0 Q256.0 340.0 178.0 258.0 Z" fill="url(#eyeFill)"/>
+  <path d="M256.0 222.0 L292.0 258.0 L256.0 294.0 L220.0 258.0 Z" fill="#0B1620"/>
+  <path d="M256.0 238.0 L276.0 258.0 L256.0 278.0 L236.0 258.0 Z" fill="#F2B84B"/></g></svg>

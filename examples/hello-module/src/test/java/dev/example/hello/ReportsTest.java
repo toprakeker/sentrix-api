@@ -12,6 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** Plain unit test: no server needed, the services are fakes. */
+// region:reports-test
 class ReportsTest {
 
     private final Fakes.Suspicion suspicion = new Fakes.Suspicion();
@@ -50,6 +51,7 @@ class ReportsTest {
         clock.addAndGet(40_000);
         assertEquals(Reports.Result.FILED, reports.file(alex, "Alex", steve, "Steve", "again").result());
     }
+    // endregion:reports-test
 
     @Test
     void reportThatReachesTheThresholdIsCritical() {
