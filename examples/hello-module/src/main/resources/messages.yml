@@ -1,0 +1,28 @@
+# MiniMessage format. <name> tags are placeholders, "" turns a message off.
+
+greet: "<green>Hello <player>!</green> <gray>You said hello <count> time(s)."
+greet-console: "<green>Hello console!"
+no-permission: "<red>You do not have permission to do that."
+players-only: "<red>Only players can do that."
+not-online: "<red><player> is not online."
+report-self: "<red>You cannot report yourself."
+report-cooldown: "<red>Please wait <seconds>s before your next report."
+report-done: "<green>Thanks, staff were told about <player>. <gray>(case #<id>)"
+
+# Staff alert texts (plain text, shown in chat with clickable buttons)
+alert-title: "<reporter> reported <player>"
+alert-reason: "Reason: <reason>"
+alert-score: "Suspicion score <score> (threshold <threshold>)"
+button-watch: "Watch"
+button-inventory: "Inventory"
+button-freeze: "Freeze"
+
+menu:
+  title: "<dark_gray>Online players"
+  score: "<gray>Suspicion score: <white><score>"
+  click: "<yellow>Click to report"
+  confirm-title: "<dark_gray>Report <player>?"
+  confirm-prompt: "<gray>Staff will get an alert about <white><player></white>."
+  confirm: "<green>Report"
+  cancel: "<red>Cancel"
+  cancelled: "<gray>Report cancelled."

@@ -1,0 +1,34 @@
+// Shared conventions for api/, examples/* and docs/snippets.
+subprojects {
+    group = 'dev.toprak.sentrix'
+    version = rootProject.property('sentrixVersion')
+
+    plugins.withType(JavaPlugin).configureEach {
+        tasks.withType(JavaCompile).configureEach {
+            options.encoding = 'UTF-8'
+        }
+        // Paper 1.20.1 servers may still run on Java 17: emit Java 17 bytecode, like the Sentrix core.
+        // Tests use Java 21 (MockBukkit for 1.21 needs it).
+        tasks.named('compileJava') { options.release = 17 }
+        java {
+            // Gradle module metadata must say 17 too, or Java 17 consumers could not resolve the artifact.
+            sourceCompatibility = JavaVersion.VERSION_17
+            targetCompatibility = JavaVersion.VERSION_17
+        }
+        tasks.named('compileTestJava') { options.release = 21 }
+        tasks.withType(Test).configureEach {
+            useJUnitPlatform()
+            testLogging {
+                events 'passed', 'failed'
+                showStandardStreams = false
+            }
+        }
+    }
+}
+
+// ':examples' and ':docs' are only folders, they produce nothing.
+['examples', 'docs'].each { folder ->
+    project(":${folder}") {
+        apply plugin: 'base'
+    }
+}

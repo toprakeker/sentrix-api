@@ -1,0 +1,11 @@
+# Example module config. Copied to plugins/Sentrix/modules/hello/config.yml on first start.
+# Read at startup; restart the server after changes.
+
+# Points one player report adds to the reported player's suspicion score (must be above 0).
+report-weight: 2.0
+# Seconds a player has to wait between two reports.
+report-cooldown-seconds: 60
+# Rows of the /hello list menu, 2 to 6. The last row holds the page buttons.
+menu-rows: 4
+# Log every suspicion flag (from any source) and every threshold event to the console.
+log-flags: false

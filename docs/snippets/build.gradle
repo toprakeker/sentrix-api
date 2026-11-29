@@ -1,0 +1,82 @@
+// Compiles every Java snippet of the developer guide and checks that the Markdown shows the same code.
+//
+// In a Markdown file, a Java code block must follow a marker line:
+//   <!-- snippet: docs/snippets/src/main/java/dev/example/snippets/AlertExamples.java#raise -->
+// The block must equal the lines between "// region:raise" and "// endregion:raise" of that file
+// (common indentation removed). Paths are relative to the repository root.
+plugins {
+    id 'java'
+}
+
+dependencies {
+    compileOnly project(':api')
+    compileOnly 'io.papermc.paper:paper-api:1.20.1-R0.1-SNAPSHOT'
+}
+
+def checkSnippets = tasks.register('checkSnippets') {
+    group = 'verification'
+    description = 'Fails when a Java block in the docs differs from its compiled source.'
+    def root = rootProject.projectDir
+    def markdown = fileTree(new File(root, 'docs')) { include '*.md' } + files(new File(root, 'README.md'))
+    inputs.files(markdown)
+    outputs.upToDateWhen { false }
+    doLast {
+        def dedent = { List<String> lines ->
+            def widths = lines.findAll { it.trim() }.collect { it.length() - it.stripLeading().length() }
+            int indent = widths ? widths.min() : 0
+            lines.collect { it.length() >= indent ? it.substring(indent).stripTrailing() : it.strip() }
+        }
+        def region = { String ref ->
+            def parts = ref.tokenize('#')
+            def file = new File(root, parts[0])
+            if (!file.isFile()) {
+                throw new GradleException("snippet source not found: ${parts[0]}")
+            }
+            def lines = file.readLines('UTF-8')
+            int start = lines.findIndexOf { it.trim() == "// region:${parts[1]}" }
+            int end = lines.findIndexOf { it.trim() == "// endregion:${parts[1]}" }
+            if (start < 0 || end < start) {
+                throw new GradleException("region '${parts[1]}' not found in ${parts[0]}")
+            }
+            dedent(lines.subList(start + 1, end))
+        }
+        def problems = []
+        int checked = 0
+        markdown.files.findAll { it.isFile() }.sort().each { md ->
+            def lines = md.readLines('UTF-8')
+            int i = 0
+            while (i < lines.size()) {
+                if (!lines[i].startsWith('```java')) {
+                    i++
+                    continue
+                }
+                int close = i + 1
+                while (close < lines.size() && lines[close] != '```') {
+                    close++
+                }
+                def block = lines.subList(i + 1, close).collect { it.stripTrailing() }
+                int prev = i - 1
+                while (prev >= 0 && !lines[prev].trim()) {
+                    prev--
+                }
+                def marker = prev >= 0 ? (lines[prev] =~ /<!-- snippet: (\S+) -->/) : null
+                if (marker == null || !marker.find()) {
+                    problems << "${md.name}:${i + 1}: java block without a snippet marker"
+                } else if (region(marker.group(1)) != block) {
+                    problems << "${md.name}:${i + 1}: block differs from ${marker.group(1)}"
+                } else {
+                    checked++
+                }
+                i = close + 1
+            }
+        }
+        if (problems) {
+            throw new GradleException("Doc snippets out of date:\n  " + problems.join('\n  '))
+        }
+        logger.lifecycle("checkSnippets: ${checked} Java blocks match their sources")
+    }
+}
+
+tasks.named('check') {
+    dependsOn checkSnippets
+}

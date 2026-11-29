@@ -1,0 +1,7 @@
+# Read by the Sentrix module loader. See docs/02-module-yml.md for every field.
+name: hello
+main: dev.example.hello.HelloModule
+version: '${version}'
+description: "Example module: greetings, player reports, a player list menu."
+api-version: 1
+depends: []

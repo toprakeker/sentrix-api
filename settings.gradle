@@ -1,0 +1,26 @@
+rootProject.name = 'sentrix-api'
+
+dependencyResolutionManagement {
+    repositoriesMode = RepositoriesMode.PREFER_SETTINGS
+    repositories {
+        mavenCentral()
+        maven {
+            url = 'https://repo.papermc.io/repository/maven-public/'
+            name = 'papermc'
+        }
+        // GrimAC's official API, only used by examples/grim-module
+        maven {
+            url = 'https://repo.grim.ac/snapshots'
+            name = 'grimac'
+            content { includeGroup 'ac.grim.grimac' }
+        }
+    }
+}
+
+// The published artifact (dev.toprak.sentrix:sentrix-api)
+include 'api'
+// Example modules, compiled against the api project. Never published.
+include 'examples:hello-module'
+include 'examples:grim-module'
+// Every Java snippet of the developer guide (docs/) is compiled here and checked against the Markdown.
+include 'docs:snippets'

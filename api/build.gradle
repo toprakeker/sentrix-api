@@ -1,0 +1,63 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
+
+dependencies {
+    // Sentrix runs on Paper 1.20.1 and newer; the API only uses calls that exist there.
+    compileOnly 'io.papermc.paper:paper-api:1.20.1-R0.1-SNAPSHOT'
+}
+
+javadoc {
+    options.addStringOption('Xdoclint:none', '-quiet')
+    options.encoding = 'UTF-8'
+    options.windowTitle = "Sentrix API ${project.version}"
+    options.docTitle = "Sentrix module API ${project.version}"
+    options.links('https://docs.oracle.com/en/java/javase/17/docs/api/',
+            'https://jd.papermc.io/paper/1.20/',
+            'https://jd.advntr.dev/api/4.14.0/')
+}
+
+base {
+    archivesName = 'sentrix-api'
+}
+
+tasks.withType(Jar).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+publishing {
+    publications {
+        create('api', MavenPublication) {
+            artifactId = 'sentrix-api'
+            from components.java
+            pom {
+                name = 'Sentrix API'
+                description = 'Module API of Sentrix, a staff and moderation plugin for Paper servers.'
+                url = 'https://github.com/toprakeker/sentrix-api'
+                licenses {
+                    license {
+                        name = 'MIT License'
+                        url = 'https://opensource.org/licenses/MIT'
+                    }
+                }
+                developers {
+                    developer {
+                        id = 'toprakeker'
+                        name = 'Toprak Eker'
+                    }
+                }
+                scm {
+                    url = 'https://github.com/toprakeker/sentrix-api'
+                    connection = 'scm:git:https://github.com/toprakeker/sentrix-api.git'
+                }
+            }
+        }
+    }
+}

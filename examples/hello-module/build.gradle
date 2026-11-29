@@ -1,0 +1,33 @@
+// A small example module. Copy this folder to start your own module.
+plugins {
+    id 'java'
+}
+
+version = '1.0.0'
+
+dependencies {
+    // Inside this repository the example compiles against the api project. In your own project use:
+    //   compileOnly 'com.github.toprakeker:sentrix-api:v0.1.0'   (repository https://jitpack.io)
+    // compileOnly: the Sentrix core already contains the API classes. Never shade them.
+    compileOnly project(':api')
+    // The oldest Paper that Sentrix supports. Code that compiles here runs on every newer server too,
+    // as long as you guard calls that only newer servers have (docs/11-paper-compatibility.md).
+    compileOnly 'io.papermc.paper:paper-api:1.20.1-R0.1-SNAPSHOT'
+
+    testImplementation project(':api')
+    testImplementation 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testImplementation 'org.mockbukkit.mockbukkit:mockbukkit-v1.21:4.116.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('processResources') {
+    inputs.property('version', project.version)
+    filesMatching('module.yml') {
+        expand(version: project.version)
+    }
+}
+
+tasks.named('jar') {
+    archiveFileName = "sentrix-module-hello-${project.version}.jar"
+}

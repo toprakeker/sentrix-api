@@ -1,0 +1,32 @@
+// The GrimAC bridge that ships with Sentrix 0.1.0 (sentrix-module-grim-0.1.0.jar), same source.
+plugins {
+    id 'java'
+}
+
+dependencies {
+    // The Sentrix core provides the API classes at runtime: compileOnly, never shade it.
+    // Outside this repository use the JitPack coordinate instead, see docs/01-getting-started.md.
+    compileOnly project(':api')
+    compileOnly 'io.papermc.paper:paper-api:1.20.1-R0.1-SNAPSHOT'
+    // GrimAC provides these classes at runtime (plugin GrimAC); never shade them.
+    compileOnly 'ac.grim.grimac:GrimAPI:1.6.0.13'
+
+    testImplementation project(':api')
+    testImplementation 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testImplementation 'org.mockbukkit.mockbukkit:mockbukkit-v1.21:4.116.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('processResources') {
+    inputs.property('version', project.version)
+    filesMatching('module.yml') {
+        expand(version: project.version)
+    }
+}
+
+tasks.named('jar') {
+    archiveFileName = "sentrix-module-grim-${project.version}.jar"
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}

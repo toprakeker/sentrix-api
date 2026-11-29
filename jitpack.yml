@@ -1,0 +1,5 @@
+# JitPack builds only the API artifact. Examples and docs snippets are not published.
+jdk:
+  - openjdk21
+install:
+  - ./gradlew --no-daemon -q :api:publishToMavenLocal
