@@ -1,0 +1,8 @@
+dev.toprak.sentrix.api
+dev.toprak.sentrix.api.alert
+dev.toprak.sentrix.api.command
+dev.toprak.sentrix.api.data
+dev.toprak.sentrix.api.gui
+dev.toprak.sentrix.api.message
+dev.toprak.sentrix.api.module
+dev.toprak.sentrix.api.suspicion
